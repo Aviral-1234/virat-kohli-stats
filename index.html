@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --vk-orange: #FF4500;
+    --vk-gold: #FFB800;
+    --vk-dark: #0A0A0A;
+    --vk-red: #CC0000;
+    --vk-cream: #FFF5E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--vk-dark);
+    color: var(--vk-cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--vk-orange);
+    overflow: hidden;
+    padding: 6px 0;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+    padding: 0 32px;
+  }
+  .ticker-sep { color: rgba(255,255,255,0.4); }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a0800 50%, #0A0A0A 100%);
+    overflow: hidden;
+    border-bottom: 3px solid var(--vk-orange);
+    display: flex;
+    align-items: center;
+    padding: 20px 16px;
+    gap: 0;
+  }
+  .hero-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,69,0,0.02) 40px, rgba(255,69,0,0.02) 80px);
+  }
+  .hero-bg-number {
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 180px;
+    color: rgba(255,69,0,0.06);
+    letter-spacing: -6px;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-left { flex: 1; z-index: 2; min-width: 0; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--vk-orange);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', cursive;
+    line-height: 0.88;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 var(--vk-orange), 6px 6px 0 rgba(255,69,0,0.2);
+    font-size: clamp(52px, 14vw, 92px);
+  }
+  .hero-name span { color: var(--vk-orange); }
+  .hero-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(7px, 1.8vw, 11px);
+    color: rgba(255,245,224,0.5);
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    border: 1.5px solid var(--vk-orange);
+    color: var(--vk-orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
+  }
+  .badge.gold { border-color: var(--vk-gold); color: var(--vk-gold); }
+  .hero-img-wrap {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .hero-img {
+    object-fit: cover;
+    object-position: top;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    filter: saturate(1.2) contrast(1.1);
+    border-left: 4px solid var(--vk-orange);
+    width: clamp(100px, 28vw, 200px);
+    height: clamp(110px, 31vw, 220px);
+  }
+  .hero-img-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--vk-dark) 0%, transparent 35%);
+    pointer-events: none;
+  }
+
+  /* LIVE BAR */
+  .live-bar {
+    background: #111;
+    border-bottom: 1px solid rgba(255,69,0,0.2);
+    padding: 7px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #00FF88;
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .live-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: rgba(255,245,224,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .live-text strong { color: #00FF88; font-weight: 700; }
+  .updated-badge {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 7px;
+    color: rgba(255,245,224,0.25);
+    letter-spacing: 1px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: #111;
+    border-bottom: 2px solid rgba(255,69,0,0.3);
+    padding: 0 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(16px, 4.5vw, 22px);
+    letter-spacing: 2px;
+    color: rgba(255,245,224,0.35);
+    padding: 12px 16px 8px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab:hover { color: rgba(255,245,224,0.7); }
+  .tab.active { color: var(--vk-orange); border-bottom: 3px solid var(--vk-orange); }
+
+  /* CONTENT */
+  .content { padding: 20px 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* STAT CARDS */
+  .stats-hero-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  /* Responsive grid overrides */
+  @media (max-width: 540px) {
+    .stats-hero-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats-hero-row .stat-card:last-child {
+      grid-column: 1 / -1;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .format-comparison {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .profile-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .century-container {
+      grid-template-columns: 1fr !important;
+    }
+    .totals-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .stats-hero-row {
+      grid-template-columns: 1fr;
+    }
+    .stats-hero-row .stat-card:last-child {
+      grid-column: auto;
+    }
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .stat-card {
+    background: #111;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(12px, 3vw, 18px) clamp(10px, 3vw, 16px) clamp(10px, 2.5vw, 14px);
+    transition: all 0.2s;
+  }
+  .stat-card:hover { background: #161616; transform: translateY(-1px); }
+  .stat-card.orange-accent { border-left: 3px solid var(--vk-orange); }
+  .stat-card.gold-accent { border-left: 3px solid var(--vk-gold); }
+  .stat-card.red-accent { border-left: 3px solid var(--vk-red); }
+  .stat-card.mega { padding: clamp(16px, 4vw, 24px) clamp(12px, 3vw, 20px) clamp(14px, 3vw, 20px); }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(7px, 1.8vw, 8px);
+    letter-spacing: 2px;
+    color: rgba(255,245,224,0.4);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(28px, 8vw, 44px);
+    line-height: 1;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .stat-card.mega .stat-value {
+    font-size: clamp(36px, 10vw, 64px);
+  }
+  .stat-value.orange { color: var(--vk-orange); }
+  .stat-value.gold { color: var(--vk-gold); }
+  .stat-value.green { color: #00FF88; }
+  .stat-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 2.2vw, 11px);
+    color: rgba(255,245,224,0.3);
+    margin-top: 2px;
+  }
+  .format-label {
+    position: absolute;
+    top: -8px; right: 10px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(28px, 8vw, 42px);
+    color: rgba(255,69,0,0.1);
+    letter-spacing: 3px;
+    pointer-events: none;
+  }
+
+  /* BARS */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid rgba(255,245,224,0.06);
+  }
+  .bar-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, 3vw, 13px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,245,224,0.6);
+    width: 38px;
+    flex-shrink: 0;
+  }
+  .bar-wrap {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,245,224,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    position: absolute;
+    left: 0; top: 0;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bar-stat {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(9px, 2.5vw, 10px);
+    font-weight: 700;
+    width: 64px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 22px 0 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(22px, 6vw, 28px);
+    color: rgba(255,245,224,0.85);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255,69,0,0.4), transparent);
+    min-width: 10px;
+  }
+
+  /* FORMAT CARDS */
+  .format-comparison {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .format-card {
+    background: #111;
+    padding: clamp(12px, 3vw, 16px) clamp(10px, 3vw, 14px);
+    position: relative;
+    overflow: hidden;
+  }
+  .format-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(16px, 4vw, 20px);
+    letter-spacing: 3px;
+    color: rgba(255,245,224,0.5);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .format-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .format-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 0;
+    border-bottom: 0.5px solid rgba(255,245,224,0.05);
+    gap: 4px;
+  }
+  .format-stat-key {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(6px, 1.5vw, 8px);
+    letter-spacing: 1px;
+    color: rgba(255,245,224,0.3);
+    flex-shrink: 0;
+  }
+  .format-stat-val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(14px, 4vw, 18px);
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  /* PROFILE */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .profile-item {
+    background: #111;
+    padding: clamp(12px, 3vw, 16px) clamp(14px, 3.5vw, 18px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .profile-key {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(7px, 1.8vw, 8px);
+    letter-spacing: 2px;
+    color: rgba(255,245,224,0.3);
+    text-transform: uppercase;
+  }
+  .profile-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(15px, 4vw, 18px);
+    color: var(--vk-cream);
+  }
+
+  /* CENTURY DOTS */
+  .century-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .century-vis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 10px;
+  }
+  .century-dot {
+    width: clamp(10px, 2.5vw, 14px);
+    height: clamp(10px, 2.5vw, 14px);
+    background: var(--vk-orange);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  }
+  .century-dot.gold { background: var(--vk-gold); }
+  .century-dot.dim {
+    background: rgba(255,245,224,0.08);
+    clip-path: none;
+    border-radius: 2px;
+  }
+
+  .totals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  ::-webkit-scrollbar { height: 2px; width: 2px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: var(--vk-orange); }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">ODI Runs: 14,181 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">ODI Centuries: 51 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Test Runs: 9,230 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">T20I SR: 137.05 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">IPL Runs: 8,661 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">ODI Avg: 57.65 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">HS in ODI: 183 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">IPL Matches: 267 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">ODI Runs: 14,181 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">ODI Centuries: 51 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Test Runs: 9,230 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">T20I SR: 137.05 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">IPL Runs: 8,661 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">ODI Avg: 57.65 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">HS in ODI: 183 <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">IPL Matches: 267 <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-bg-number">18</div>
+  <div class="hero-left">
+    <div class="hero-tag">&#9679; Live Stats Dashboard</div>
+    <div class="hero-name">VIRAT<br><span>KOHLI</span></div>
+    <div class="hero-subtitle">Right-hand bat<br>India &nbsp;&#9679;&nbsp; Born: 5 Nov 1988</div>
+    <div class="hero-badges">
+      <div class="badge">Test</div>
+      <div class="badge">ODI</div>
+      <div class="badge">T20I</div>
+      <div class="badge gold">IPL</div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img class="hero-img" src="https://h.cricapi.com/img/players/c61d247d-7f77-452c-b495-2813a9cd0ac4.jpg" alt="Virat Kohli" onerror="this.style.display='none'"/>
+    <div class="hero-img-glow"></div>
+  </div>
+</div>
+
+<!-- LIVE BAR -->
+<div class="live-bar">
+  <div class="live-dot"></div>
+  <div class="live-text">Via <strong>CricAPI</strong> &nbsp;&#9679;&nbsp; Refreshes <strong>every 60 min</strong></div>
+  <div class="updated-badge">28/100 HITS TODAY</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('overview', this)">Overview</button>
+  <button class="tab" onclick="switchTab('batting', this)">Batting</button>
+  <button class="tab" onclick="switchTab('formats', this)">Formats</button>
+  <button class="tab" onclick="switchTab('profile', this)">Profile</button>
+</div>
+
+<!-- PANELS -->
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="panel active" id="panel-overview">
+    <div class="stats-hero-row">
+      <div class="stat-card mega orange-accent">
+        <div class="stat-label">ODI Runs</div>
+        <div class="stat-value orange">14,181</div>
+        <div class="stat-sub">291 inn · 303 matches</div>
+        <div class="format-label">ODI</div>
+      </div>
+      <div class="stat-card mega gold-accent">
+        <div class="stat-label">ODI 100s</div>
+        <div class="stat-value gold">51</div>
+        <div class="stat-sub">All-time record</div>
+        <div class="format-label">100s</div>
+      </div>
+      <div class="stat-card mega red-accent">
+        <div class="stat-label">IPL Runs</div>
+        <div class="stat-value green">8,661</div>
+        <div class="stat-sub">259 inn · SR: 132.86</div>
+        <div class="format-label">IPL</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card orange-accent">
+        <div class="stat-label">Test Avg</div>
+        <div class="stat-value">46.85</div>
+        <div class="stat-sub">210 innings</div>
+      </div>
+      <div class="stat-card orange-accent">
+        <div class="stat-label">ODI Avg</div>
+        <div class="stat-value orange">57.65</div>
+        <div class="stat-sub">291 innings</div>
+      </div>
+      <div class="stat-card orange-accent">
+        <div class="stat-label">T20I Avg</div>
+        <div class="stat-value">48.7</div>
+        <div class="stat-sub">117 innings</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">IPL Avg</div>
+        <div class="stat-value gold">39.55</div>
+        <div class="stat-sub">259 innings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Runs</div>
+        <div class="stat-value">9,230</div>
+        <div class="stat-sub">HS: 254</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">T20I Runs</div>
+        <div class="stat-value">4,188</div>
+        <div class="stat-sub">SR: 137.05</div>
+      </div>
+      <div class="stat-card orange-accent">
+        <div class="stat-label">T20I SR</div>
+        <div class="stat-value orange">137.05</div>
+        <div class="stat-sub">3,056 balls</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">Test 100s</div>
+        <div class="stat-value gold">30</div>
+        <div class="stat-sub">7 doubles</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Run Comparison</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">ODI</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:100%;background:var(--vk-orange);"></div></div>
+      <div class="bar-stat" style="color:var(--vk-orange);">14,181</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">TEST</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:65%;background:#fff;"></div></div>
+      <div class="bar-stat" style="color:#fff;">9,230</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">IPL</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:61%;background:var(--vk-gold);"></div></div>
+      <div class="bar-stat" style="color:var(--vk-gold);">8,661</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">T20I</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:30%;background:#00FF88;"></div></div>
+      <div class="bar-stat" style="color:#00FF88;">4,188</div>
+    </div>
+  </div>
+
+  <!-- BATTING -->
+  <div class="panel" id="panel-batting">
+    <div class="section-header">
+      <div class="section-title">Centuries Visual</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="century-container">
+      <div>
+        <div class="stat-label">ODI CENTURIES — 51</div>
+        <div class="century-vis" id="odi-cents"></div>
+      </div>
+      <div>
+        <div class="stat-label">TEST CENTURIES — 30</div>
+        <div class="century-vis" id="test-cents"></div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Boundary Count</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card orange-accent">
+        <div class="stat-label">ODI Fours</div>
+        <div class="stat-value orange">1,325</div>
+      </div>
+      <div class="stat-card orange-accent">
+        <div class="stat-label">ODI Sixes</div>
+        <div class="stat-value orange">153</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">IPL Fours</div>
+        <div class="stat-value gold">771</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">IPL Sixes</div>
+        <div class="stat-value gold">291</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Fours</div>
+        <div class="stat-value">1,027</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Sixes</div>
+        <div class="stat-value">30</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">T20I Fours</div>
+        <div class="stat-value">369</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">T20I Sixes</div>
+        <div class="stat-value">124</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Strike Rate</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">T20I</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:100%;background:#00FF88;"></div></div>
+      <div class="bar-stat" style="color:#00FF88;">137.05</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">IPL</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:97%;background:var(--vk-gold);"></div></div>
+      <div class="bar-stat" style="color:var(--vk-gold);">132.86</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">ODI</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:68%;background:var(--vk-orange);"></div></div>
+      <div class="bar-stat" style="color:var(--vk-orange);">93.30</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">TEST</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:41%;background:rgba(255,245,224,0.6);"></div></div>
+      <div class="bar-stat" style="color:rgba(255,245,224,0.6);">55.58</div>
+    </div>
+  </div>
+
+  <!-- FORMATS -->
+  <div class="panel" id="panel-formats">
+    <div class="format-comparison">
+      <div class="format-card">
+        <div class="format-name"><div class="format-dot" style="background:#fff;"></div>TEST</div>
+        <div class="format-stat-row"><span class="format-stat-key">M</span><span class="format-stat-val">123</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Runs</span><span class="format-stat-val">9,230</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Avg</span><span class="format-stat-val">46.85</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">HS</span><span class="format-stat-val">254</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">100s</span><span class="format-stat-val">30</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">50s</span><span class="format-stat-val">31</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">SR</span><span class="format-stat-val">55.58</span></div>
+      </div>
+      <div class="format-card" style="border-top:3px solid var(--vk-orange);">
+        <div class="format-name"><div class="format-dot" style="background:var(--vk-orange);"></div>ODI</div>
+        <div class="format-stat-row"><span class="format-stat-key">M</span><span class="format-stat-val" style="color:var(--vk-orange);">303</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Runs</span><span class="format-stat-val" style="color:var(--vk-orange);">14,181</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Avg</span><span class="format-stat-val" style="color:var(--vk-orange);">57.65</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">HS</span><span class="format-stat-val" style="color:var(--vk-orange);">183</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">100s</span><span class="format-stat-val" style="color:var(--vk-gold);">51</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">50s</span><span class="format-stat-val">74</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">SR</span><span class="format-stat-val">93.30</span></div>
+      </div>
+      <div class="format-card">
+        <div class="format-name"><div class="format-dot" style="background:#00FF88;"></div>T20I</div>
+        <div class="format-stat-row"><span class="format-stat-key">M</span><span class="format-stat-val">125</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Runs</span><span class="format-stat-val">4,188</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Avg</span><span class="format-stat-val">48.7</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">HS</span><span class="format-stat-val">122</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">100s</span><span class="format-stat-val">1</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">50s</span><span class="format-stat-val">38</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">SR</span><span class="format-stat-val" style="color:#00FF88;">137.05</span></div>
+      </div>
+      <div class="format-card" style="border-top:3px solid var(--vk-gold);">
+        <div class="format-name"><div class="format-dot" style="background:var(--vk-gold);"></div>IPL</div>
+        <div class="format-stat-row"><span class="format-stat-key">M</span><span class="format-stat-val">267</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Runs</span><span class="format-stat-val" style="color:var(--vk-gold);">8,661</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">Avg</span><span class="format-stat-val">39.55</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">HS</span><span class="format-stat-val">113</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">100s</span><span class="format-stat-val">8</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">50s</span><span class="format-stat-val">63</span></div>
+        <div class="format-stat-row"><span class="format-stat-key">SR</span><span class="format-stat-val" style="color:var(--vk-gold);">132.86</span></div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:22px;">
+      <div class="section-title">Career Totals</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="totals-grid">
+      <div class="stat-card orange-accent">
+        <div class="stat-label">Total Runs</div>
+        <div class="stat-value orange">36,260</div>
+        <div class="stat-sub">All formats</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">Total 100s</div>
+        <div class="stat-value gold">90</div>
+        <div class="stat-sub">All formats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total 50s</div>
+        <div class="stat-value">206</div>
+        <div class="stat-sub">All formats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Matches</div>
+        <div class="stat-value">818</div>
+        <div class="stat-sub">All formats</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="panel" id="panel-profile">
+    <div class="profile-grid">
+      <div class="profile-item">
+        <div class="profile-key">Full Name</div>
+        <div class="profile-val">Virat Kohli</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Date of Birth</div>
+        <div class="profile-val">5 November 1988</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Place of Birth</div>
+        <div class="profile-val">Delhi, India</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Country</div>
+        <div class="profile-val">India</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Role</div>
+        <div class="profile-val">Batsman</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Batting Style</div>
+        <div class="profile-val">Right Handed Bat</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Bowling Style</div>
+        <div class="profile-val">Right-arm medium</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-key">Jersey Number</div>
+        <div class="profile-val">#18</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">Career Milestones</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card orange-accent">
+        <div class="stat-label">Highest ODI</div>
+        <div class="stat-value orange">183</div>
+      </div>
+      <div class="stat-card gold-accent">
+        <div class="stat-label">Highest Test</div>
+        <div class="stat-value gold">254</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Test Doubles</div>
+        <div class="stat-value">7</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Highest T20</div>
+        <div class="stat-value">122</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(name, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('panel-' + name).classList.add('active');
+  }
+
+  function buildDots(containerId, filled, total) {
+    const c = document.getElementById(containerId);
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'century-dot' + (i < filled ? '' : ' dim');
+      c.appendChild(d);
+    }
+  }
+  buildDots('odi-cents', 51, 60);
+  buildDots('test-cents', 30, 40);
+</script>
+</body>
+</html>
